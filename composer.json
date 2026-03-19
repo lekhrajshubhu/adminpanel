@@ -1,0 +1,28 @@
+{
+  "name": "systha/adminpanel",
+  "description": "Independent Admin Panel Package",
+  "type": "library",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Systha Tech",
+      "email": "sales@systhatech.com"
+    }
+  ],
+  "minimum-stability": "dev",
+  "require": {
+    "systha/core": "*@dev"
+  },
+  "autoload": {
+    "psr-4": {
+      "Systha\\adminpanel\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Systha\\adminpanel\\AdminpanelServiceProvider"
+      ]
+    }
+  }
+}
