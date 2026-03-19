@@ -14,6 +14,8 @@ class AdminPanelSetupCommand extends Command
 
     public function handle(): int
     {
+        $this->ensureJwtConfigured();
+
         $packageRoot = dirname(__DIR__, 2);
         $frontendPath = $packageRoot . '/' . trim((string) config('adminpanel.frontend_path', 'resources'), '/');
         $distPath = $frontendPath . '/dist';
@@ -61,6 +63,20 @@ class AdminPanelSetupCommand extends Command
         $this->info("Admin panel assets published to: {$targetPath}");
 
         return self::SUCCESS;
+    }
+
+    private function ensureJwtConfigured(): void
+    {
+        $jwtConfigPath = config_path('jwt.php');
+        if (!file_exists($jwtConfigPath)) {
+            $this->call('vendor:publish', [
+                '--provider' => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
+            ]);
+        }
+
+        if (!env('JWT_SECRET')) {
+            $this->call('jwt:secret');
+        }
     }
 
     private function hasBinary(string $binary): bool
